@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𔒝 Zudoo</title>
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-hover: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #8de8fe;
+            --purple: #a376f1;
+            --bg: #0f0c29;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            overflow: hidden;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 280px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border);
+            display: flex; flex-direction: column; padding: 30px 20px;
+        }
+
+        .logo { font-size: 26px; font-weight: 800; margin-bottom: 40px; color: var(--accent); letter-spacing: 1px; }
+
+        .nav-group { margin-bottom: 25px; }
+        .group-title { font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; margin-left: 10px; margin-bottom: 12px; font-weight: 600; }
+
+        .nav-link {
+            display: flex; align-items: center; padding: 12px 18px;
+            color: rgba(255, 255, 255, 0.6); text-decoration: none;
+            border-radius: 12px; margin-bottom: 6px; cursor: pointer; transition: all 0.3s ease;
+        }
+
+        .nav-link:hover { background: var(--glass-hover); color: white; }
+        .nav-link.active { background: linear-gradient(90deg, rgba(141, 232, 254, 0.2), transparent); color: var(--accent); border-left: 3px solid var(--accent); }
+
+        /* --- Main Content --- */
+        .main-container { flex: 1; padding: 40px; overflow-y: auto; display: flex; flex-direction: column; }
+        .content-section { display: none; animation: slideUp 0.5s ease forwards; }
+        .content-section.active { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Modern Chat UI --- */
+        .chat-container {
+            display: flex; height: 75vh; background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border); border-radius: 24px; overflow: hidden;
+        }
+
+        .chat-sidebar { width: 260px; background: rgba(0, 0, 0, 0.2); border-right: 1px solid var(--border); }
+        .chat-item { padding: 15px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.3s; }
+        .chat-item:hover { background: var(--glass-hover); }
+        .chat-item.active { background: rgba(141, 232, 254, 0.1); }
+
+        .chat-main { flex: 1; display: flex; flex-direction: column; }
+        .msg-area { flex: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        
+        .bubble { max-width: 65%; padding: 12px 18px; border-radius: 18px; font-size: 14px; line-height: 1.6; }
+        .bubble.sent { align-self: flex-end; background: var(--accent); color: #1a0b2e; border-bottom-right-radius: 4px; box-shadow: 0 10px 20px rgba(141, 232, 254, 0.1); }
+        .bubble.received { align-self: flex-start; background: var(--glass); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+
+        .input-wrapper { padding: 25px; background: rgba(0,0,0,0.2); display: flex; gap: 15px; }
+        .input-wrapper input { flex: 1; background: var(--glass); border: 1px solid var(--border); padding: 15px 25px; border-radius: 30px; color: white; outline: none; }
+        .send-btn { background: var(--accent); border: none; padding: 0 25px; border-radius: 30px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .send-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(141, 232, 254, 0.4); }
+
+        /* --- Cards & Grid --- */
+        .card { background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 25px; margin-bottom: 20px; backdrop-filter: blur(10px); }
+        .avatar { width: 45px; height: 45px; background: var(--purple); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">𔒝 Zudoo</div>
+        
+        <div class="nav-group">
+            <div class="group-title">Menu</div>
+            <div class="nav-link active" onclick="nav('id')">🆔 ID Profile</div>
+            <div class="nav-link" onclick="nav('chat')">💬 Personal Chat</div>
+            <div class="nav-link" onclick="nav('ai')">🤖 Study AI</div>
+            <div class="nav-link" onclick="nav('test')">📝 Test Portal</div>
+        </div>
+
+        <div class="nav-group">
+            <div class="group-title">Utilities</div>
+            <div class="nav-link" onclick="nav('meet')">🎥 Zudoo Meet</div>
+            <div class="nav-link" onclick="nav('storage')">📂 Storage</div>
+            <div class="nav-link" onclick="nav('notes')">📓 Notes</div>
+        </div>
+
+        <a href="index.html" class="nav-link" style="margin-top: auto; color: #ff5e5e;">🚪 Logout</a>
+    </div>
+
+    <div class="main-container">
+
+        <div id="id" class="content-section active">
+            <h1 style="margin-bottom: 30px;">Digital Identity</h1>
+            <div class="card" style="max-width: 450px; text-align: center; margin: 0 auto;">
+                <div class="avatar" style="width: 100px; height: 100px; font-size: 32px; margin: 0 auto 20px; border: 4px solid var(--accent);">U</div>
+                <h2>Sumit Kumar</h2>
+                <p style="opacity: 0.5;">Cyber Security Specialist</p>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; font-family: monospace; color: var(--accent);">
+                    ID: LC-67X-2026
+                </div>
+            </div>
+        </div>
+
+        <div id="chat" class="content-section">
+            <h1 style="margin-bottom: 30px;">Messenger</h1>
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <div class="chat-item active">
+                        <div class="avatar">AS</div>
+                        <div><p>Ayush Kumar Singh</p><small style="color: #00ff88;">Online</small></div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="avatar" style="background: #555;">RV</div>
+                        <div><p>Aditya Raghuwanshi</p><small style="opacity: 0.5;">Offline</small></div>
+                    </div>
+                </div>
+                <div class="chat-main">
+                    <div class="msg-area" id="chatMsgs">
+                        <div class="bubble received">Bhai, naya UI check kar! Bilkul premium feel hai.</div>
+                        <div class="bubble sent">Haan, ab kaafi clean aur modern lag raha hai.</div>
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="text" id="chatInput" placeholder="Write a message...">
+                        <button class="send-btn" onclick="sendMsg('chatMsgs', 'chatInput')">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ai" class="content-section">
+            <h1 style="margin-bottom: 30px;">AI Assistant</h1>
+            <div class="chat-container" style="background: rgba(163, 118, 241, 0.05);">
+                <div class="chat-main">
+                    <div class="msg-area" id="aiMsgs">
+                        <div class="bubble received" style="background: var(--purple);">Hello! I am Lucy AI. Ask me any doubt about your studies.</div>
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="text" id="aiInput" placeholder="Ask about Physics, C++, etc...">
+                        <button class="send-btn" style="background: var(--purple);" onclick="sendMsg('aiMsgs', 'aiInput')">Ask AI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="test" class="content-section">
+            <h1 style="margin-bottom: 30px;">Test Portal</h1>
+            <div class="card">
+                <h3>Cyber Security Mock Test</h3>
+                <p style="opacity: 0.6; margin-bottom: 20px;">Section: MCQs | Time: 30 Mins</p>
+                <div style="padding: 15px; background: rgba(255,255,255,0.05); border-radius: 12px;">
+                    <p>1. Which of the following is an example of an asymmetric encryption?</p>
+                    <div style="margin-top: 10px;">
+                        <label><input type="radio" name="q1"> AES</label><br>
+                        <label><input type="radio" name="q1" style="margin-top: 10px;"> RSA</label>
+                    </div>
+                </div>
+                <button class="send-btn" style="margin-top: 20px; width: 100%;">Next Question</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Navigation Logic
+        function nav(id) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById(id).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Global Chat Function
+        function sendMsg(containerId, inputId) {
+            const input = document.getElementById(inputId);
+            const container = document.getElementById(containerId);
+            
+            if (input.value.trim() !== "") {
+                const div = document.createElement('div');
+                div.className = 'bubble sent';
+                div.innerText = input.value;
+                container.appendChild(div);
+                
+                input.value = "";
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        // Enter key support
+        document.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') {
+                const activeId = document.querySelector('.content-section.active').id;
+                if(activeId === 'chat') sendMsg('chatMsgs', 'chatInput');
+                if(activeId === 'ai') sendMsg('aiMsgs', 'aiInput');
+            }
+        });
+    </script>
+</body>
+</html>

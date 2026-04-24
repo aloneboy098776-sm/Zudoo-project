@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𔒝 Zudoo| Create Account</title>
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #8de8fe;
+            --purple: #a376f1;
+            --bg: #0f0c29;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, #302b63, #0f0c29);
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Abstract Background Glows */
+        .glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--purple);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        /* Signup Container */
+        .signup-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .header { text-align: center; margin-bottom: 35px; }
+        .header h1 { font-size: 28px; font-weight: 800; color: var(--accent); letter-spacing: -1px; }
+        .header p { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 5px; }
+
+        /* Form Styling */
+        .input-group { margin-bottom: 20px; position: relative; }
+        .input-group label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.4); margin-bottom: 8px; font-weight: 600; }
+        .input-group input {
+            width: 100%;
+            padding: 14px 20px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+        .input-group input:focus { border-color: var(--accent); background: rgba(255,255,255,0.06); box-shadow: 0 0 15px rgba(141, 232, 254, 0.1); }
+
+        .signup-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--accent), var(--purple));
+            color: #0f0c29;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .signup-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(141, 232, 254, 0.3); }
+
+        /* Social Logins */
+        .social-divider { display: flex; align-items: center; margin: 25px 0; color: rgba(255,255,255,0.2); font-size: 12px; }
+        .social-divider::before, .social-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); margin: 0 10px; }
+
+        .social-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .social-item {
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 18px;
+        }
+        .social-item:hover { background: var(--glass-hover); border-color: rgba(255,255,255,0.3); transform: translateY(-3px); }
+
+        .footer { text-align: center; margin-top: 30px; font-size: 14px; color: rgba(255,255,255,0.5); }
+        .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="glow" style="top: -10%; right: -10%;"></div>
+    <div class="glow" style="bottom: -10%; left: -10%; background: var(--accent);"></div>
+
+    <div class="signup-container">
+        <div class="header">
+            <h1>𔒝 Zudoo</h1>
+            <p>Create your innovator account</p>
+        </div>
+
+        <form action="home.html">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter Name" required>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <div class="input-group" style="flex: 1.5;">
+                    <label>Mobile Number</label>
+                    <input type="tel" placeholder="+91 00000 00000" required>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>ID Tag</label>
+                    <input type="text" placeholder="LC-2026" readonly style="opacity: 0.5; cursor: default;">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="name@domain.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Create Password</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="signup-btn">Get Started</button>
+        </form>
+
+        <div class="social-divider">OR CONTINUE WITH</div>
+
+        <div class="social-grid">
+            <div class="social-item" title="Google">G</div>
+            <div class="social-item" title="Facebook" style="color: #1877F2;">f</div>
+            <div class="social-item" title="X (Twitter)">𝕏</div>
+            <div class="social-item" title="LinkedIn" style="color: #0077B5;">in</div>
+        </div>
+
+        <div class="footer">
+            Already a member? <a href="index.html">Log in here</a>
+        </div>
+    </div>
+
+</body>
+</html>
